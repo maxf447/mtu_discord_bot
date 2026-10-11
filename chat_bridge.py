@@ -61,7 +61,7 @@ class ChatBridge:
             # Extract username and message content
             username = re.search("<(.*?)>", msg).group(1)
             content = msg.removeprefix(f"<{username}> ")
-            avatar_url = f"https://mc-heads.net/avatar/{username}"
+            avatar_url = f"https://mc-heads.net/avatar/{username}/256.png"
             # Send message
             self._bridge_webhook.send(content, username = username, avatar_url = avatar_url,
                 allowed_mentions = discord.AllowedMentions.none())
