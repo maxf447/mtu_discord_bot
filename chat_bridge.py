@@ -81,17 +81,20 @@ class ChatBridge:
             self._bridge_webhook.send(f"\\* {username_clean} {content}", username = "System",
                 allowed_mentions = discord.AllowedMentions.none())
 
-        # Message is a join / leave / advancement / challenge / death message
-        elif len(msg.split(" ")) > 1 and msg.split(" ")[1] in self._msg_filter:
-            # Escape possible Markdown formatting in usernames
-            msg_clean = msg.replace("_", "\\_")
-            self._bridge_webhook.send(msg_clean, username = "System",
-                allowed_mentions = discord.AllowedMentions.none())
+        # Message is a system message
+        elif msg.startswith("System chat: "):
+            sub_msg = msg.removeprefix("System chat: ")
+            # Message is a join / leave / advancement / challenge / death message
+            if len(sub_msg.split(" ")) > 1 and sub_msg.split(" ")[1] in self._msg_filter:
+                # Escape possible Markdown formatting in usernames
+                msg_clean = sub_msg.replace("_", "\\_")
+                self._bridge_webhook.send(msg_clean, username = "System",
+                    allowed_mentions = discord.AllowedMentions.none())
 
-        # Special case for this one insane death message
-        elif msg == "death.fell.accident.water":
-            self._bridge_webhook.send(msg, username = "System",
-                allowed_mentions = discord.AllowedMentions.none())
+            # Special case for this one insane death message
+            elif sub_msg == "death.fell.accident.water":
+                self._bridge_webhook.send(sub_msg, username = "System",
+                    allowed_mentions = discord.AllowedMentions.none())
 
     async def discord_msg(self, msg):
         """Discord message in chat bridge channel"""
